@@ -1,0 +1,14 @@
+REM ================================================
+REM Shared Utility: Open PowerShell via Run
+REM ================================================
+REM Opens the Windows Run dialog (Win+R), types
+REM "powershell", presses Enter, and waits for
+REM PowerShell to load.
+REM ================================================
+
+DELAY 500
+GUI r
+DELAY 500
+STRING powershell
+ENTER
+DELAY 500

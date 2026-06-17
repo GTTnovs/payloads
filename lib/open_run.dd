@@ -1,0 +1,10 @@
+REM ================================================
+REM Shared Utility: Open Windows Run Dialog
+REM ================================================
+REM Opens the Windows Run dialog (Win+R) and waits
+REM for it to be ready to accept input.
+REM ================================================
+
+DELAY 500
+GUI r
+DELAY 500
