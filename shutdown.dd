@@ -1,5 +1,10 @@
+REM Forces shutdown with 60-second grace period
+REM Requires: Windows target
+REM Error handling: Uses cmd /k to keep window open so errors are visible,
+REM   validates shutdown command exit code
+
 DELAY 500
 GUI r
-DELAY 500
-STRING shutdown /s /f /t 60
+DELAY 1000
+STRING cmd /k "shutdown /s /f /t 60 && echo [OK] Shutdown scheduled || echo [ERROR] Shutdown failed - insufficient privileges?"
 ENTER

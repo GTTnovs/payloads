@@ -1,8 +1,10 @@
-delay 1000
-windows R
-delay 500
-string powershell "cmd"
-delay 100
-enter
-delay 500
-string powershell "shutdown -i" 
+REM Opens remote shutdown dialog
+REM Requires: Windows target with PowerShell available
+REM Error handling: Uses 'Start-Process' to surface launch failures
+
+DELAY 1000
+GUI r
+DELAY 1000
+STRING powershell -NoProfile -Command "Start-Process cmd -ArgumentList '/k shutdown -i' -ErrorAction Stop"
+ENTER
+DELAY 1000

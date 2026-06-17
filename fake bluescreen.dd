@@ -1,5 +1,10 @@
+REM Kills explorer.exe to simulate a crash/bluescreen
+REM Requires: Windows target with sufficient privileges to kill explorer
+REM Error handling: Checks if explorer is running before killing,
+REM   reports success/failure
+
 DELAY 500
 GUI r
-DELAY 500
-STRING taskkill /f /im explorer.exe
+DELAY 1000
+STRING cmd /k "tasklist /fi "imagename eq explorer.exe" | findstr explorer.exe >nul && (taskkill /f /im explorer.exe && echo [OK] Explorer killed) || echo [ERROR] Explorer not running or access denied"
 ENTER
